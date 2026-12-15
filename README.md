@@ -6,65 +6,47 @@
 
 1. **Safety First! Read everything! It's interesting!**
 
-2. **Learn how Tesla Coils work - resonance of two coils!**
+2. **Learn how Tesla coils work and what resonates!**
 
-3. **Build Slayer Exciter → SGTC → SSTC → VTTC → DRSSTC → QCWSSTC → power a city wirelessly ( Nikola Tesla's biggest dream )**  
+3. **Guide roadmap (Slayer Exciter → SGTC → SSTC → VTTC → DRSSTC → QCWDRSSTC → power a city wirelessly)**
 
-4. **Tune and Troubleshoot for huge sparks!**  
+4. **Tune it, troubleshoot it, see what changes!**
 
 5. **Take pics and videos to impress your date!**
 
-## ⚠️ Safety First - image by @DiodeGoneWild!
+## ⚠️ Safety First
 
-**WARNING: Building and operating any Tesla coil is EXTREMELY DANGEROUS!!!**  
-**This guide is for educational and entertainment purposes only!!!**  
-**You do everything at your own risk and responsibility!!!**
+**Tesla coils can kill you.** Even a small coil with a low-voltage input produces high voltage at the secondary. Keep your hands away while it’s powered. Arcs can burn you without direct contact with the coil.
 
 <img width="1393" height="783" alt="safety" src="https://github.com/user-attachments/assets/bda9af59-935f-4003-8ce2-de76c14dfd69" />
 
-## ⚠️ Safety Simplified ( Dummy-Proof 💯 )
+Safety illustration by @DiodeGoneWild.
 
-If you’re thinking “eh, it’ll be fine” — **Tesla Coils can kill you!**
+- **Unplugging is only the first step.** Capacitors can hold a dangerous charge after power is removed. Mains and high-voltage work requires a qualified person to handle stored energy safely and verify that the circuit is de-energized with suitably rated test equipment before touching it. Treat protective gear as one part of that procedure. [Electrical work practices](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333)
+- **Watch the scope ground clip.** A standard bench oscilloscope’s probe ground is tied to protective earth. Clipping it to a live node on a non-isolated circuit can create a short. Keep the scope’s protective earth intact and leave mains measurements to someone qualified with properly rated equipment. [Tektronix measurement guide](https://www.tek.com/en/datasheet/floating-measurements-selection-guide)
+- **Protective earth and the RF return have different jobs.** Keep protective earth intact wherever the equipment requires it. The RF return is part of the coil’s design.
+- Keep people with implanted medical devices away from an operating coil. Keep bystanders and flammables clear, ventilate the area, and use eye and hearing protection as appropriate.
+- Check extinguisher markings for suitability around energized electrical equipment. US Class C covers energized electrical equipment. In the European classification, Class C is for flammable gases. [US Fire Administration](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/) · [European fire classes](https://www.gov.uk/government/publications/fire-safety-risk-assessment-offices-and-shops/fire-safety-risk-assessment-offices-and-shops-accessible)
 
-- **Never touch anything while the circuit is powered on. EVER.**
-- **Always discharge capacitors with grounded tools and gloves.**
-- Wear **thick high-voltage insulating gloves, safety glasses, hearing protection**
-- Wear a **respirator or gas mask for ozone and nitrogen oxides 😷☣️**
-- Wear **non-conductive shoes - thick rubber soles**
-- Work in a **well-ventilated area or outdoors**
-- Keep a **Class C fire extinguisher - for electrical fires**
-- **Never work alone**
-- Keep flammable stuff (gasoline, paper, wood dust, curtains) far away.
-- Ground the coil properly — but **never** use your house ground as the only return path.
-- Turn off and unplug everything before adjusting or fixing anything.
-- If you have a pacemaker, hearing aid, or any medical implant — stay far away from running Tesla coils.
-
-If you’re not 100% sure what you’re doing, **don’t do it**. Start with a tiny Slayer Exciter on 12V instead of 5kW SGTC.
+If you’re just starting, stick to the small Slayer Exciter with an isolated, current-limited low-voltage DC supply. Leave mains builds to people qualified to work on them.
 
 ## Types of Tesla Coils
 
-Tesla coils come in many topologies, each with different trade-offs in complexity, performance, sound, power handling, and efficiency. Below is a comparison table followed by detailed descriptions.  
+| Type | How it drives the primary | Difficulty | Best for |
+|---|---|---:|---|
+| Slayer Exciter | Single-transistor feedback oscillator | 2/10 | A first low-power demo |
+| Spark Gap Tesla Coil (SGTC) | Spark gap switches a tuned primary tank | 4/10 | Loud, branching arcs |
+| Solid-State Tesla Coil (SSTC) | MOSFETs or IGBTs switch the primary electronically | 6/10 | Electronic pulse control |
+| Vacuum Tube Tesla Coil (VTTC) | Vacuum tube oscillator | 7/10 | Tube builds and smooth streamers |
+| Dual Resonant Solid-State Tesla Coil (DRSSTC) | Solid-state driver with a tuned primary tank | 10/10 | Long arcs |
+| Quasi-Continuous Wave DRSSTC (QCWDRSSTC) | DRSSTC variant with ramped drive | 10/10 | Long, straight streamers |
 
-**Difficulty levels** are based on electronics knowledge, tuning effort and component cost. <br>
-**Efficiency** refers to *driver efficiency* (power delivered to the primary circuit) or *spark efficacy* (spark length/output per input watt) from community reports and tests. Overall Tesla coil efficiency to visible sparks is typically low (5–30%) due to corona losses and air ionization, but solid-state designs are significantly better than spark-gap ones. Exact numbers vary with build quality, tuning, and measurement method.
-
-| Type | Description | Difficulty | Approx. Efficiency | Best For |
-|-------------------------------|-----------------------------------------------------------------------------|----------------|-----------------------------|-----------------------------------|
-| Spark Gap Tesla Coil (SGTC) | Classic design using a spark gap, high-voltage capacitor, and transformer (e.g., NST) to create loud, bright, high-power arcs. | 4/10 | Low (10–25%) | Traditional loud arcs, high power on a budget |
-| Solid-State Tesla Coil (SSTC)| Uses MOSFETs/IGBTs for electronic switching instead of a spark gap. Cleaner, quieter, and more controllable. Supports interrupted (pulsed) or continuous wave (CW) mode. Includes high-efficiency Class-E variants. | 6/10 | Medium–High (30–70%) (up to Very High ~70–95% driver in optimized Class-E versions) | Reliable, quiet operation |
-| Musical Tesla Coil (Zeusaphone) | SSTC or DRSSTC variant that modulates spark frequency/pulse width to play music (MIDI/interrupter). | 6/10 | Medium–High (30–95%) | Entertainment, shows |
-| Dual Resonant Solid State Tesla Coil (DRSSTC) | SSTC with an extra primary capacitor for dual resonance. Handles massive peak currents for very long arcs. | 10/10 | High (50–95%+) | Maximum spark length, musical performance |
-| Quasi-Continuous Wave DRSSTC (QCWDRSSTC) | DRSSTC variant with slowly ramped bus voltage for long, straight, sword-like sparks. | 10/10 | High (50–95%+) | Impressive long straight arcs, modern show coils |
-| Vacuum Tube Tesla Coil (VTTC) | Uses powerful vacuum tubes (e.g., 811A, 833A, GU-81M) as the oscillator/switch in a Class-C Armstrong oscillator circuit. Often runs in continuous wave mode producing smooth, sword-like streamers. | 7/10 | Medium–High (40–70%) | Classic tube sound, continuous-wave plasma, retro builds |
-| Slayer Exciter / Magnifier Circuit | Ultra-simple single-transistor self-resonant oscillator. Low-power, compact, often used for wireless bulb lighting. | 2/10 | Very Low (<25%) | Education, first project, demos |
+Difficulty is my rough rating based on electronics knowledge, tuning effort and component cost. Musical and continuous-wave (CW) operation are modes you’ll see on some of these designs.
 
 ## Detailed Breakdown
 
 **Spark Gap Tesla Coil (SGTC)**  
-Classic design: high-voltage transformer charges a capacitor until the spark gap fires into the primary. Produces loud, branching arcs.
-- **Pros**: Robust, forgiving of bad tuning, raw power and thunderous sound.
-- **Cons**: Noisy, high ozone, needs heavy HV transformers. 
-- **Cool stuff**: Many restored antique rotary-gap builds still hit multi-meter arcs on a few kW.
+The gap fires once the primary capacitor charges far enough. These are loud, make plenty of ozone, and often need a bulky high-voltage transformer. Check out the rotary-gap builds if you like the old-school stuff.
 
 <table>
   <tr>
@@ -74,10 +56,7 @@ Classic design: high-voltage transformer charges a capacitor until the spark gap
 </table>
 
 **Solid-State Tesla Coil (SSTC)**  
-Transistors (MOSFETs/IGBTs) replace the spark gap for clean resonant drive. Supports interrupted or CW mode.
-- **Pros**: Quiet, runs on low DC voltage, easy pulse control. 
-- **Cons**: Needs solid gate drive and protection.
-- **Cool stuff**: Class-E versions run cool and efficient; simple upgrade from Slayer exciters.
+You can control the pulses electronically. Gate drive and protection are where the extra work goes. Class-E is one approach to cutting switching losses.
 
 <table>
   <tr>
@@ -86,17 +65,8 @@ Transistors (MOSFETs/IGBTs) replace the spark gap for clean resonant drive. Supp
   </tr>
 </table>
 
-**Musical Tesla Coil (Zeusaphone)**  
-Modulated SSTC/DRSSTC that turns the arc into a plasma speaker via MIDI interrupter.
-- **Pros**: Plays real music with the sparks.
-- **Cons**: Extra MIDI/Arduino hardware required.
-- **Cool stuff**: Sync multiple coils for shows; plasma speaker has almost zero distortion.
-
-**Dual Resonant Solid State Tesla Coil (DRSSTC)**  
-Adds primary capacitor for dual resonance and massive peak currents.
-- **Pros**: Longest sparks per watt, full electronic control.
-- **Cons**: Critical tuning and expensive IGBT protection needed.
-- **Cool stuff**: Steve Ward designs started the modern hobby; record builds reach 4× secondary length.
+**Dual Resonant Solid-State Tesla Coil (DRSSTC)**  
+The resonant primary can build up very high peak current during a burst. That’s why tuning and overcurrent protection matter so much on these.
 
 <table>
   <tr>
@@ -104,11 +74,8 @@ Adds primary capacitor for dual resonance and massive peak currents.
   </tr>
 </table>
 
-**Quasi-Continuous Wave DRSSTC (QCWDRSSTC)**
-DRSSTC with slow bus voltage ramping to create long, straight, sword-like sparks.
-- **Pros**: Extremely impressive arcs
-- **Cons**: Complex ramp control (buck converter or staccato) and precise tuning required.
-- **Cool stuff**: Very beautiful long arcs.
+**Quasi-Continuous Wave DRSSTC (QCWDRSSTC)**  
+Here the drive comes up gradually during the burst. The ramp control is extra work, but it gives those long, sword-like streamers.
 
 <table>
   <tr>
@@ -118,10 +85,7 @@ DRSSTC with slow bus voltage ramping to create long, straight, sword-like sparks
 </table>
 
 **Vacuum Tube Tesla Coil (VTTC)**  
-Vacuum tubes (811A, 833A, etc.) in a Class-C oscillator for continuous-wave output.
-- **Pros**: Smooth sword-like streamers, classic tube sound.
-- **Cons**: High heat, needs filament supply and careful feedback tuning.
-- **Cool stuff**: Retro feel with quiet, steady plasma; closest to Tesla’s original CW vision.
+Often a Class-C oscillator with a tube such as an 811A or 833A. The tube needs a filament supply and puts out a lot of heat. The smooth streamers are the fun part.
 
 <table>
   <tr>
@@ -130,11 +94,8 @@ Vacuum tubes (811A, 833A, etc.) in a Class-C oscillator for continuous-wave outp
   </tr>
 </table>
 
-**Continuous Wave Tesla Coil (CWTC)**  
-SSTC-style driver run in true continuous mode with no interrupter. Produces steady flame-like plasma.  
-- **Pros**: Beautiful silent continuous discharges for demos and artistic effects.  
-- **Cons**: High continuous heat — often needs water cooling or huge heatsinks.  
-- **Cool stuff**: Rare in modern builds; feels closest to Tesla’s original wireless power experiments.
+**Musical and continuous-wave operation**  
+A musical coil times its bursts with a signal such as MIDI, so the discharge produces audible notes. True CW operation runs without an interrupter. You get a steady, flame-like discharge and more continuous heating to deal with.
 
 <table>
   <tr>
@@ -143,11 +104,8 @@ SSTC-style driver run in true continuous mode with no interrupter. Produces stea
   </tr>
 </table>
 
-**Slayer Exciter / Magnifier Circuit**  
-Single-transistor self-oscillating circuit with feedback winding.
-- **Pros**: Runs on 9–24 V, no tuning needed, super simple.
-- **Cons**: Very low power, not for big sparks.
-- **Cool stuff**: Lights bulbs wirelessly from across the room; perfect first project.
+**Slayer Exciter**  
+Small enough for a bench demo. Try lighting a fluorescent tube nearby and see how the response changes with distance.
 
 <table>
   <tr>
@@ -157,125 +115,72 @@ Single-transistor self-oscillating circuit with feedback winding.
 
 ## How does it work?
 
-#### IMPORTANT: AC or switched DC (most modern builds use switched DC) goes through the primary coil at a specific frequency that matches the resonant frequency of the secondary coil.
+The primary creates a changing magnetic field that couples energy into the secondary. Driving the secondary near its resonant frequency lets its voltage build up.
 
-When both coils resonate at the same frequency, energy transfer becomes extremely efficient, causing the voltage in the secondary coil to rise massively.
-
-### Important things common to most Tesla coils
-
-- Primary coil → generates changing magnetic field
-- Secondary coil → receives energy and steps voltage up
-- Top load (toroid/sphere) → adds capacitance, helps tuning, and controls discharge behavior
-- Resonance/tuning → primary and secondary frequencies must match closely
-- Grounding → very important for proper operation and safety
-- Coupling → spacing between coils affects efficiency and stability (capacity, room temp, size and humidty and other things effect the efficiency too)
+- **Conventional SSTC and Slayer Exciter** → the driver or feedback sets the switching frequency near the secondary resonance. The primary usually has no separately tuned LC tank.
+- **SGTC and DRSSTC** → the primary winding and its tank capacitor also resonate. The two resonant circuits are coupled. [Dual-resonant design overview](https://www.idc-online.com/technical_references/pdfs/electronic_engineering/Dual_Resonant_Solid_State_Tesla_Coil_1.pdf)
+- **Top load** → adds capacitance, shifts the secondary’s resonant frequency and changes where discharges start.
+- **Coupling** → depends on how the coils are positioned. Moving them changes how strongly the primary drives the secondary.
 
 ### Slayer Exciter
 
-A Slayer Exciter is one of the simplest Tesla-coil-like circuits. It uses a transistor and feedback winding to rapidly switch DC through the primary coil. The circuit self-oscillates near the secondary's resonant frequency.
+A Slayer Exciter switches DC through the primary with one transistor. Feedback keeps it oscillating near the secondary’s resonant frequency.
 
 **Simplest circuit out there:** <br>
 <img width="524" height="279" alt="c1GkH" src="https://github.com/user-attachments/assets/4f15524a-fed5-430d-8a73-72b8f6a8b076" /> <br>
 **Secondary turns:** 300-350 turns ( most articles/videos suggest 275 ) <br>
-**Secondary wire:** 32AWG/0.25mm - 30AWG/0.2mm is ideal <br>
+**Secondary wire** 30 AWG (0.255 mm) to 32 AWG (0.202 mm), bare conductor diameter. [AWG size chart](https://support.bradyid.com/articles/en_US/Knowledge/AWG-American-Wire-Gauge-Sizes-and-Diameters) <br>
 **Secondary diameter:** most use 2cm diameter ( 1.5 - 2.5cm is good ) <br>
 Secondary length will be around 7cm <br>
 
 **Primary turns:** try with 3, 4 and 5 ( 3 should work good) <br>
-**Primary wire:** 22AWG/0.65mm ( Thicker wire lowers primary impedance ) <br>
-**Primary placement:** Around the secondary NOT ON TOP! There need to be some space. <br>
-**Primary height:** Doesn't matter it just needs to sit under 25% of the secondary's height <br>
+**Primary wire** 22 AWG (0.644 mm) <br>
+**Primary placement** Around the lower part of the secondary, with some space between them. The height affects coupling. <br>
 
-**Resistor:** 22K (10-15k - strong field, hot transistor, 30-47k - weak field, safe transistor) <br>
-You can use potentiometer instead of a resistor! <br>
+**Resistor** 22 kΩ is a starting point. Lower resistance can give a stronger field and a hotter transistor. Higher resistance can give a weaker field. <br>
 
-**Transistor:** <br>
-Best option is PN2222 / KN2222 - 800ma! <br>
-BD139 / TIP31C is heavy duty - 1.5 / 3A! You can try it after using PN2222 ( you can swap the LED for a 1N4148 or 1N4007 diode but don't expect big changes ) <br>
-BC547 / BC548 is super weak so don't use it - only 100ma! <br>
-2N3904 will overheat in 5seconds - only 200ma! <br>
+**Transistor** <br>
+PN2222 / KN2222 are starting points. Check the exact part’s pinout and ratings. The headline current rating varies across parts in the 2222 family and needs operating margin. [Example 2222-family datasheet](https://www.onsemi.com/download/data-sheet/pdf/p2n2222a-d.pdf) <br>
+BD139 / TIP31C are other parts to try. Check the pinout before swapping. <br>
+I’d skip BC547 / BC548 for this build. A 2N3904 can also heat up quickly. <br>
 
 **Better results with this circuit:** <br>
 <img width="620" height="420" alt="bMg92" src="https://github.com/user-attachments/assets/f99f46a5-d429-4723-916e-b9b2d3734df6" /> <br>
-**Secondary turns:** 200-500 turns ( i made one with 250turns, 3cm diameter, 0.25mm wire ) <br>
-**Secondary wire:** Up to 24AWG/0.5mm ( Tinner wire will get you more turns but way more resistance so don' focus on that ) <br>
+**Secondary turns** 200–500 turns. I made one with 250 turns on a 3 cm diameter former using 0.25 mm wire. <br>
+**Secondary wire** Up to about 0.5 mm (24 AWG is 0.511 mm). Thinner wire fits more turns but has more resistance per metre. <br>
 **Secondary diameter:** 3cm ±0.5cm <br>
-Secondary length will be between 12 - 16cm <br>
+The wound length depends on turn count, wire diameter and spacing. <br>
 
 **Primary turns:** try with 1 first <br>
-**Primary wire:** 22AWG/2mm - 16AWG/1.3mm - Experiment with other thicknesses too! (you will have to adjust diameter, turns and primary) <br>
+**Primary wire** About 1.3–2 mm (16 AWG is 1.29 mm and 12 AWG is 2.05 mm). <br>
 **Primary placement:** Leave 5mm - 10mm air gap <br>
-**Primary height:** Doesn't matter it just needs to sit under 25% of the secondary's height <br>
+**Primary height** Keep it around the lower part of the secondary. <br>
 
-**Fixed Resistor:** 47 and 50ohm are most comonly used but you can try with higher values <br>
-**Power Rating**: Big one 5W or 10W otherwise it will start smoking <br>
-**DO NOT USE POTENTIOMETER HERE BECAUSE IT WILL GET FRIED!** <br>
-Potentiometers power rating is very low: 0.1W - 0.5W and up to 5W for bigger ones! <br>
+**Fixed resistor** 47 or 50 Ω is a common starting value. 5 W and 10 W are example ratings. Check actual dissipation with margin. A small resistor here can start smoking. Keep the power resistor fixed. The separate adjustment pot is the one you turn. <br>
 
-**Linear potentiometer**: 1k-5l ohm <br>
+**Filter capacitor** 1–4.7 µF. 4.7 µF has always worked well for me! Use a suitably rated film or ceramic part here. <br>
 
-**Filter capacitor**: 1µF - 4.7µF ( 4.7µF have always worked super good for me! ) <br>
-**Material**: Film or Ceramic capacitor to handle the high frequency! Electrolytic capacitor will explode! <br>
+**Transistor + heatsink** <br>
+IRF540 is my pick for this circuit. IRF640 or IRF740 are alternatives, but the pot setting for startup can change. I’d skip the IRFZ44N here. Switching spikes can kill a part even when the supply voltage looks low.
 
-**Transistor + heatsink:** <br>
-IRF540 is BEST but it will die if u use it without heatsink over 20V
-Good alternatives are IRF640 or IRF740 but you will have to turn the potentiometer a bit more ( 1k ohm higher resistance required to start oscillation )
-IRFZ44N will burn out **INSTANTLY!** These fry super fast!
+**Before you power on the circuit**  
+Start with an isolated, current-limited 12 V DC supply. Double-check the supply wiring first. I shorted the output of a monitor adapter and the monitor wouldn’t turn on afterward.
 
-**Before you power on the circuit:**
-Start with 12V and debug! <br>
-Then 14/15V( you can use AC/DC power adapter from your monitor, just isolate the **+** away from the **-** to prevent short circuit otherwise your monitor will no longer turn on like mine ). <br>
-**Anything over 18V is dangerous for the gate of the mosfet/transistor so you must use 12-18V Zener diode 1-5W**
-**Anything over 18V is dangerous for the mosfet/transistor so you must use HEATSINK(a big one and please just don't dip it water!)**
-**DO NOT** use multiple mosfets connected in parallel because it won't work! One of them will switch faster than the rest so most electricity would go through there. Meaning it will die just as fast
-if it was just one, then another will die, and another untill the circuit stops working. Just use a huge heatsink and lower voltage. Can't push this circuit much!
+Watch the MOSFET’s gate-to-source voltage and heating separately. The gate rating applies to the voltage between gate and source, including spikes. A heatsink deals with temperature. Adding a second MOSFET in parallel to this simple layout can leave one part doing most of the switching.
 
 ### Driverless SSTC
 
-This is one of the simplest Solid State Tesla Coil (SSTC) designs. Unlike a Slayer Exciter, the primary is driven directly by a MOSFET and the circuit runs from rectified mains power. The secondary itself provides the feedback needed for oscillation, so there is no separate feedback winding.
+**⚠️ This circuit is connected directly to the mains. There is NO isolation from the wall outlet.** Even points marked as circuit ground can be live relative to earth. This section is a design overview. Mains builds and measurements require qualified review and appropriate equipment.
 
-That's a nice circuit if you located in the USA! <a href="https://www.instructables.com/Simplest-POWERFUL-Solid-State-Tesla-Coil-SSTC/">Click here for the full tutorial</a><br>
-<br>
 <img width="1024" height="602" alt="sstc" src="https://github.com/user-attachments/assets/6e0628b2-fc77-451d-95c5-cb1200d915b3" />
 
-**WARNING:** <br>
-This circuit is connected directly to the mains. There is NO isolation from the wall outlet. Every part of the circuit should be treated as **lethal**.
+The rectified mains supplies the power stage, the MOSFET switches the primary, and feedback from the secondary keeps the circuit oscillating. [Original circuit write-up](https://www.instructables.com/Simplest-POWERFUL-Solid-State-Tesla-Coil-SSTC/)
 
-**What MOSFET/IGBT to use:** <br>
-<img width="986" height="448" alt="Screenshot 2026-06-16 at 20-24-52 SSTC Circuit Guide" src="https://github.com/user-attachments/assets/a2802eca-e2d5-4931-ac8a-f7451ed08120" />
+**Why the switch matters**  
+An IGBT is a poor drop-in swap for the MOSFET in this circuit. Its turn-off current tail can increase switching losses and heating at these frequencies. An IGBT can make sense in a DRSSTC designed around one.
 
-IGBTs are not a direct replacement for MOSFETs because they switch much slower and suffer from **current tail**, resulting in much higher switching losses at the high frequencies(**100–500 kHz**) used by SSTCs.<br>
-IGBTs are good at high-power, lower-frequency applications such as DRSSTC. Simply replacing the IRFP460 with an IGBT will lead to poor performance and excessive heating. <br>
-**Avoid** low-voltage MOSFETs such as IRFZ44N <br>
-Use a large **HEATSINK**! <br>
-
-Cheap electrolytic capacitors are not suitable for this circuit!
-
-**Tuning:** <br>
-Change the number of turns and the height of the primary. <br>
-The distance between the primary and secondary shouldn't be more than 4 inches or less than 1 inch. <br>
-You can put aluminium ball on top of the secondary to adjust the resonant frequency. <br>
-For even more precise tuning you can rise or bring down the aluminium ball ( or toroidal top load ). <br>
-
-**Push it to absolute FAILURE! Max performance!**
-1. Use this: Wolfspeed C3M0060065D
-2. Add a gate-source pulldown resistor - 10kΩ.
-3. Use a proper ultrafast HV diode/bridge instead of one rectifier diode!
-4. Use a MOV across mains input for surge protection.
-5. Use a snubber across drain-source or primary to reduce ringing.
-6. Add real mains fuse!
-7. Use giant heatsink with a fan!
-8. Shorten all wiring if possible!
-
-**WARNING! Read the safety guide first!**
-**These things can happen:**
-1. Melted wires
-2. Mains fuse blows
-3. TVS diode explodes
-4. Capacitors explodes or cracks
-5. Rectifier/Ballast overheats
-
-If you did some crazy stuff or have any questions feel free to email me!
+**What can go wrong**  
+Melted wiring, an overheated rectifier, a failed clamp diode or cracked capacitors are all reasons to stop. A blown fuse is a fault symptom. Work out what failed before any further use.
 
 ### Cool stuff: <br>
 VERY nice SSTC design -> https://www.youtube.com/watch?v=4ZO1F67GnUg <br>
