@@ -182,6 +182,22 @@ An IGBT is a poor drop-in swap for the MOSFET in this circuit. Its turn-off curr
 **What can go wrong**  
 Melted wiring, an overheated rectifier, a failed clamp diode or cracked capacitors are all reasons to stop. A blown fuse is a fault symptom. Work out what failed before any further use.
 
+### Class-E SSTC
+
+**Look at the drain voltage when the MOSFET turns on.** While the MOSFET is off, the drain voltage rises into a hump and comes back down. Ideally it reaches almost **0 V with a flat slope** just as the MOSFET turns on. If voltage is still across it, the MOSFET discharges the remaining capacitance through its own channel. Do that every cycle and it heats up fast. Low primary current alone doesn’t tell you if you got this right.
+
+**What the parts do**
+
+- **Feed inductor (RF choke)** → feeds DC to the drain and limits how much RF current flows back into the supply.
+- **Capacitor across drain and source** → shapes the drain voltage while the MOSFET is off. The MOSFET already has output capacitance (`Coss`), so swapping the MOSFET can change the waveform even if you leave the external cap alone.
+- **Series inductor and capacitor** → set the impedance the MOSFET sees at the switching frequency. That affects whether the drain voltage comes back down in time. In some Class-E SSTCs, the coil resonator itself supplies the resonant behavior. [Richie Burnett’s HF-SSTC](https://www.richieburnett.co.uk/hfsstc.html)
+- **`R` in the textbook schematic** → represents the load. The resistor in series with the **gate** controls switching speed and helps damp gate ringing. [TI gate-resistor guide](https://www.ti.com/lit/ab/slla385a/slla385a.pdf)
+
+**Schematic and waveforms**  
+Start with [Fig. 3 in Nathan and Alan Sokal’s Class-E paper](https://web.eecs.utk.edu/~dbouldin/protected/sokal-jun75.pdf#page=5). It uses a bipolar transistor, but you can still see the feed inductor, shunt cap, series network and load. In [Fig. 4](https://web.eecs.utk.edu/~dbouldin/protected/sokal-jun75.pdf#page=6), compare **(e) clean turn-on** with **(b) turn-on with voltage still across the switch**. The bottom trace in each pair is the switch voltage.
+
+**What changes on a Tesla coil?** Once a streamer forms, the load changes. A circuit can switch cleanly before breakout and lose that clean turn-on afterward. That’s why it helps to look at the gate and drain traces together. Compare where the drain voltage is at turn-on before and after the load changes. [Burnett’s notes on load matching](https://www.richieburnett.co.uk/hfsstc.html#:~:text=It%20is%20worth%20bearing%20in%20mind)
+
 ### Cool stuff: <br>
 VERY nice SSTC design -> https://www.youtube.com/watch?v=4ZO1F67GnUg <br>
 The gold standart -> https://www.tesla.nu/programs/javatc/javatc.html <br>
