@@ -182,6 +182,78 @@ An IGBT is a poor drop-in swap for the MOSFET in this circuit. Its turn-off curr
 **What can go wrong**  
 Melted wiring, an overheated rectifier, a failed clamp diode or cracked capacitors are all reasons to stop. A blown fuse is a fault symptom. Work out what failed before any further use.
 
+### Half-bridge SSTC
+
+Start with **Kaizer SSTC I**, Mads Barnkob’s build based on Steve Ward’s Mini SSTC (SSTC5). Use the drawing under **SSTC Schematic** and check its revision against the board you’re using. Follow the signal from the antenna to the Schmitt trigger, then through the gate drivers and gate-drive transformer (GDT) to the two MOSFETs. The feedback sets the **switching rhythm inside each burst**. The interrupter sets **when the burst starts and how long it lasts**. [Kaizer SSTC I schematics](https://kaizerpowerelectronics.dk/tesla-coils/kaizer-sstc-i/)
+
+**Before probing anything**  
+The reference build uses a mains-powered bridge. Physically disconnect the DC bus supply and verify the bus is discharged before connecting test equipment. Power only the low-voltage control section for signal tracing. Compare each gate to **its own source** using suitably rated differential probes or an instrument with independently isolated, suitably rated channels. Ordinary bench-scope ground clips are generally connected together and tied to earth. A battery-powered scope can still have shared channel grounds. Keep live bridge measurements for qualified personnel with the appropriate equipment. [Tektronix floating measurements guide](https://www.tek.com/en/datasheet/floating-measurements-selection-guide)
+
+#### Where to get the feedback
+
+| Option | What to watch for |
+|---|---|
+| **Wire antenna** | Picks up the secondary’s electric field. Roughly halfway up the secondary is a starting point for the Kaizer SSTC I. Adjust the antenna position with power off between tests. Look for reliable startup and clean logic transitions, with no corona or arcing on the antenna. |
+| **Current transformer (CT) at the base of the secondary** | Senses secondary base current. Use a suitable burden resistor and input clamp. A swap can reverse the feedback phase or change the signal level enough to stop oscillation. Keep the burden connected whenever current can flow through the CT. An open secondary can generate a dangerous voltage. |
+| **Secondary CT + PLL** | An oscillator starts the drive and the PLL adjusts the frequency to track the feedback. Check the startup frequency, lock range and phase through the whole loop. A PLL can lock to the wrong resonant mode. |
+| **Fixed-frequency oscillator (open loop)** | Useful for checking the driver with the bridge supply disconnected. In an open-loop coil, you set the frequency manually, so it stays put when the top load or discharge changes the resonance. |
+
+Antenna and CT feedback need an oscillation to pick up. Check what starts the oscillation and how the driver hands over to feedback. With the bridge disconnected, a known test signal lets you confirm the driver works on its own. A **primary-current CT** is useful for overcurrent protection in this design. It measures a different signal from the secondary base CT, so treat a switch to primary-current feedback as a driver redesign. [CT design notes](https://kaizerpowerelectronics.dk/teslacoils/current-transformer-ct-design-and-construction/) · [PLL SSTC example](https://tefatronix.g6.cz/display.php?lang=en&page=sstc5)
+
+#### GDT combinations
+
+| Setup | Suitable combination |
+|---|---|
+| **Classic half-bridge** | **UCC37321 + UCC37322** and one ferrite GDT with **one primary and two secondaries**. Equal turns give **1:1:1**. The drivers excite the GDT in push-pull. Phase the secondaries so one gate is driven positive relative to its own source while the other is driven negative, then vice versa. |
+| **Half-bridge with a dual driver IC** | A **UCC27527** can provide an inverting and a non-inverting channel for the same three-winding arrangement. Check its pinout, logic thresholds, disable behavior and drive capability before adapting the board. |
+| **Full-bridge with GDTs** | One transformer with **four secondaries**, or **two three-winding transformers**, one per leg. Verify that opposite corners turn on together, each leg has dead time, and the driver can handle four gates without the waveforms sagging. |
+| **Half-bridge without a GDT** | An isolated dual-channel driver such as **UCC21520** needs correctly referenced output-side supplies. If you use a bootstrap, size the capacitor for gate charge, driver current, leakage and allowable voltage drop. Verify it recharges **before the first high-side pulse**, including after the longest interrupter pause. A larger capacitor still needs a charging path and enough time to charge. |
+
+**The winding ratio is only half the story.** A 1:1 ratio tells you the nominal voltage transfer. Core material, core size, number of turns and the longest switching pulse determine how close the core gets to saturation. Check the lowest intended switching frequency and look at the **first and last pulses** as well as the middle of a burst. If the gate waveform gets lopsided or starts drooping while the driver supply stays steady, check for flux imbalance or saturation.
+
+**Check dead time at the MOSFETs.** Dead time is the gap with both switches in one leg off. Complementary logic signals or opposite winding polarity alone give no guarantee of dead time at the devices. Switching delays and current coupled through the gate-drain capacitance can still cause shoot-through. [GDT design and testing](https://kaizerpowerelectronics.dk/teslacoils/igbt-gate-drive-transformer-gdt-design-construction-and-test/) · [TI gate-drive fundamentals](https://www.ti.com/lit/ml/slua618a/slua618a.pdf) · [TI bootstrap component selection](https://www.ti.com/lit/an/slua887a/slua887a.pdf)
+
+#### Going full-bridge
+
+A full bridge uses **two half-bridge legs**. The primary goes between their switching nodes, and the MOSFETs alternate in diagonal pairs. For the same DC bus, it can apply about **twice the voltage swing across the primary** compared with a conventional half-bridge. That changes the current and switching stress, so revisit the primary, current limit, gate drive and cooling as a set. Read the **Full Bridge SSTC Schematic** in Kaizer SSTC II alongside SSTC I to see what the conversion actually changed. It’s still an SSTC. The bridge topology by itself doesn’t add a tuned primary tank. [Kaizer SSTC II schematic and build](https://kaizerpowerelectronics.dk/tesla-coils/kaizer-sstc-ii/)
+
+#### Interrupters and what the knobs do
+
+| Interrupter | What it gives you |
+|---|---|
+| **One 555 in astable mode** | A simple repeating burst signal. In the basic circuit, the timing controls can interact, so check both burst width and repetition rate after adjusting either. |
+| **Two 555s or one 556** | One timer sets the repetition rate. Its trigger starts a one-shot on the second timer, which sets the burst width. This makes separate **BPS** and **on-time** knobs easier to implement. |
+| **Pushbutton + one-shot** | One bounded burst per press. Useful for testing startup and shutdown. A held button should still produce only one burst. |
+| **Microcontroller timer** | Single shots, repeating bursts, groups of bursts with pauses, or MIDI. Use hardware timing and a coil-side pulse-width limit. At startup, reset or loss of the control signal, the driver should go to **off**. |
+
+**Fiber is the link between the interrupter and the coil.** An analog timer or a microcontroller can drive it. With the bridge disconnected, unplug the fiber and verify that the dark receiver disables the driver. [TI NE556 timer](https://www.ti.com/product/NE556) · [oneTesla interrupter manual](https://onetesla.com/oneTesla_User_Manual_v1.3.6.pdf#page=14)
+
+- **On-time** is the width of one burst. More on-time gives the discharge more time to develop, but can raise current and heating. Spark length doesn’t increase in a straight line with pulse width.
+- **BPS** means bursts per second. Low rates give separate pops. Higher rates sound more like a buzz or a note and put more bursts into each second.
+- **Duty fraction** for evenly spaced, non-overlapping bursts is **on-time in seconds × BPS**, or **(on-time in µs × BPS) ÷ 1,000,000**. Multiply by 100 for percent. Doubling BPS at the same width doubles the duty cycle. For MIDI chords and grouped bursts, limit both the longest individual pulse and the total time the enable output stays active over a defined window. Check the combined output after any pulses overlap.
+
+#### Troubleshooting
+
+**Follow the signal before swapping parts.** With the DC bus disconnected and verified discharged, power only the low-voltage control section. Use a known input to check **enable → feedback logic → GDT input → both gate outputs**.
+
+| Symptom | What to check |
+|---|---|
+| **Nothing at the driver outputs** | Check the logic supply, enable polarity and signal at the feedback input. An antenna won’t supply useful feedback from a coil that’s sitting idle. Use a known input to verify the driver separately. |
+| **Starts once, then drops out** | Check how the startup signal hands over to feedback. Compare signal level and phase at the first few transitions. Also check for a driver-supply dip. |
+| **Stops after changing antenna to CT** | Check CT polarity, burden continuity and whether the signal crosses the logic thresholds cleanly. The antenna and CT can need different input conditioning. |
+| **Runs until the first spark, then cuts out** | Look for feedback dropouts, extra edges from interference or the resonant frequency moving out of the oscillator’s tracking range. Check whether a protection trip actually stopped the burst. |
+| **Logic pulses look good, but one gate is flat** | With power off, trace that GDT secondary through its gate resistor and return. Check winding continuity, pinout and the reference point used for the measurement. |
+| **Both gate waveforms start clean, then sag** | Check the driver supply first. If it stays steady, check GDT saturation, unequal pulse areas and whether the driver can handle the gate load. |
+| **Only one MOSFET runs hot** | Compare drive voltage and edge speed on both sides. Check for a wrong gate resistor, bad joint, mismatched part or poor heatsink contact. |
+| **Gate ringing changes when the probe setup changes** | Suspect a measurement artifact. On the isolated bench setup, compare using a suitable probe with a short connection before changing the circuit. |
+| **Both gates appear on together** | Keep the bus disconnected. Check GDT polarity, timing and dead time. A fast switch-node transition can also pull up the off-state gate through the MOSFET’s gate-drain capacitance. That can cause **shoot-through**, where both devices in one leg conduct and short the DC bus. |
+| **Clean driver signals, but weak or no output** | With the power stage disconnected, check primary continuity and measure the secondary resonance with the top load fitted. For a full bridge, verify that the two legs are commanded in opposite phase. |
+| **Controller resets or the coil fires between commands** | Check supply dips, floating inputs, receiver polarity and interference in the control wiring. Verify the default-off state during reset and with the control link disconnected. |
+| **Fine for a few bursts, then overheats** | Check actual pulse width and BPS, especially in MIDI or grouped-burst mode. Inspect cooling and gate-drive symmetry. An unexpectedly long pulse or excess duty can show up only in certain modes. |
+| **Fuse blows, current limit trips immediately, or arcs appear on the winding** | Stop and de-energize. Find the short, timing fault or insulation breakdown before another power-up. Keep the protection limits in place while investigating. |
+
+The most telling capture is **both gate-to-source traces and the enable signal across one complete burst**. Check how it starts, whether the gates alternate cleanly, and whether both are off when it ends. [Tektronix probe primer](https://www.tek.com/en/documents/whitepaper/abcs-probes-primer)
+
 ### Class-E SSTC
 
 **Look at the drain voltage when the MOSFET turns on.** While the MOSFET is off, the drain voltage rises into a hump and comes back down. Ideally it reaches almost **0 V with a flat slope** just as the MOSFET turns on. If voltage is still across it, the MOSFET discharges the remaining capacitance through its own channel. Do that every cycle and it heats up fast. Low primary current alone doesn’t tell you if you got this right.
