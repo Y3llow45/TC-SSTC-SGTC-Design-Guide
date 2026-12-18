@@ -209,3 +209,11 @@ formulas -> https://teslaresearch.jimdofree.com/tesla-coils/formulas-for-tesla-c
 Clasic SGTC -> https://deepfriedneon.com/tesla_guide.html <br>
 
 # Still working on this! More circuits are comming soon!
+
+### More bench references
+
+- [Measuring secondary resonance · Eastern Voltage Research](https://www.easternvoltageresearch.com/tesla-coil-workshop/measuring-the-resonant-frequency-of-your-secondary-coil/) — A scope and signal-generator example that shows what the top load does to the resonant frequency.
+- [DIY Tesla Coil Tuner · Terry Fritz](https://hotstreamer.deanostoybox.com/TeslaCoils/Misc/TCT/TCT.htm) — A simple 555-based alternative if you don’t have a function generator.
+- [Oscilloscope Probe Primer · Tektronix](https://www.tek.com/en/documents/whitepaper/abcs-probes-primer) — See how the probe’s ground lead can add ringing that looks like it came from the circuit.
+- [MOSFET and IGBT Gate Drivers · Texas Instruments](https://www.ti.com/lit/ml/slua618a/slua618a.pdf) — Go here for gate charge, the Miller plateau, and how high-side and transformer-isolated drivers work.
+- [942C Polypropylene Pulse Capacitor Datasheet · Cornell Dubilier](https://www.tme.eu/Document/8b6cc38c7f56cf82de22b663199af0f0/942C.pdf) — A real datasheet to practice reading pulse ratings. Compare `dV/dt`, RMS current, and voltage derating.
