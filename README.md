@@ -186,6 +186,10 @@ Melted wiring, an overheated rectifier, a failed clamp diode or cracked capacito
 
 Start with **Kaizer SSTC I**, Mads Barnkob’s build based on Steve Ward’s Mini SSTC (SSTC5). Use the drawing under **SSTC Schematic** and check its revision against the board you’re using. Follow the signal from the antenna to the Schmitt trigger, then through the gate drivers and gate-drive transformer (GDT) to the two MOSFETs. The feedback sets the **switching rhythm inside each burst**. The interrupter sets **when the burst starts and how long it lasts**. [Kaizer SSTC I schematics](https://kaizerpowerelectronics.dk/tesla-coils/kaizer-sstc-i/)
 
+<img width="1210" height="829" alt="Screenshot 2026-12-18 at 13-35-06 Kaizer SSTC I – Kaizer Power Electronics" src="https://github.com/user-attachments/assets/cba37f43-4c93-4e9d-9157-93832e181603" />
+<img width="1210" height="829" alt="Screenshot 2026-12-18 at 13-35-11 Kaizer SSTC I – Kaizer Power Electronics" src="https://github.com/user-attachments/assets/39a6bfbf-6948-4db9-9c44-795579b8f7f0" />
+<img width="1024" height="1073" alt="firstlight" src="https://github.com/user-attachments/assets/c0c10fde-e55f-428c-8e3b-2495887f79de" />
+
 **Before probing anything**  
 The reference build uses a mains-powered bridge. Physically disconnect the DC bus supply and verify the bus is discharged before connecting test equipment. Power only the low-voltage control section for signal tracing. Compare each gate to **its own source** using suitably rated differential probes or an instrument with independently isolated, suitably rated channels. Ordinary bench-scope ground clips are generally connected together and tied to earth. A battery-powered scope can still have shared channel grounds. Keep live bridge measurements for qualified personnel with the appropriate equipment. [Tektronix floating measurements guide](https://www.tek.com/en/datasheet/floating-measurements-selection-guide)
 
